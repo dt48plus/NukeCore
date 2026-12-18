@@ -1,0 +1,65 @@
+# FractalNoise
+
+**After Effects-like fractal noise for Nuke.** A node modelled on the Fractal Noise effect of After Effects: its 17 fractal types and 4 noise types, with its transform, sub settings, evolution and blending modes, in the same units, with the same defaults.
+
+![Four of the 17 fractal types: Basic, Swirly, Rocky, Strings](images/hero.png)
+
+`v1.0.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · GPU (BlinkScript) or CPU · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
+
+**[Download FractalNoise v1.0.0](../../../../releases/tag/FractalNoise-v1.0.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/draw/fractalnoise/)
+
+---
+
+## What it does
+
+- **Fractal Type:** Basic, Turbulent Smooth, Turbulent Basic, Turbulent Sharp, Dynamic, Dynamic Progressive, Dynamic
+  Twist, Max, Smeary, Swirly, Rocky, Cloudy, Terrain, Subscale, Small Bumps, Strings, Threads.
+- **Noise Type:** Block, Linear, Soft Linear, Spline. **Invert**, **Contrast**, **Brightness**, **Overflow**.
+- **Transform:** Rotation, Scale (uniform or width and height), Offset Turbulence, Perspective Offset, Complexity.
+- **Sub Settings:** Sub Influence, Sub Scaling, Sub Rotation, Sub Offset, Center Subscale.
+- **Evolution:** animate the noise with **Evolution**, loop it with **Cycle Evolution**, change it with
+  **Random Seed**.
+- **Opacity / Blending:** the noise blends over the input with the blending modes of the effect.
+- **Mask:** plug a matte in the **mask** input to apply it only there.
+
+![The 17 fractal types, default settings](images/types.png)
+
+Nothing plugged in: the noise renders at the project format, or at the one you pick with **Format**. Plugged in:
+it takes the format of the input and keeps its alpha.
+
+## Inputs
+
+| Input | |
+|---|---|
+| **src** | Optional. The image the noise renders on and blends over. |
+| **mask** | Optional. Where the effect applies. |
+
+The output is premultiplied rgba. Every knob has a tooltip.
+
+![The FractalNoise panel](images/panel.png)
+
+For a noise that sticks to 3D geometry, see [P_FractalNoise](../P_FractalNoise/README.md).
+
+## Install
+
+1. Download `FractalNoise-v1.0.0.zip` from the [release](../../../../releases/tag/FractalNoise-v1.0.0) and unzip it. It holds
+   `README.txt` and a `.nuke` folder.
+2. Copy the `gizmos` folder inside it into your own `.nuke` folder (Windows: `C:\Users\<you>\.nuke`). Say yes
+   if Windows asks to merge the folders.
+3. Your first dt48plus node only: open `init.py` in your `.nuke` folder (create it if it does not exist) and add
+   this line:
+   ```python
+   nuke.pluginAddPath('./gizmos/dt48plus')
+   ```
+4. Restart Nuke. Press Tab in the Node Graph and type `FractalNoise`, or find it in the **dt48plus** menu of the Nodes
+   toolbar.
+
+`menu.py`, `dt48plus.png` and `LICENSE.md` are the same in every dt48plus zip: replace them if Windows asks.
+**Update:** copy the new files over the old ones. **Uninstall:** delete `gizmos/dt48plus/FractalNoise.gizmo`.
+
+Scripts that use the node open on any machine that has it installed.
+
+## Licence
+
+Free for personal, student and commercial work, under the [dt48plus Freeware Licence](../../LICENSE.md).
+Decompiling it or redistributing it is not allowed: link to this page instead.
