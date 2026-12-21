@@ -65,7 +65,7 @@ motion vectors: phone and camera clips, scans, tapes.
 - **Presets** for common footage (heavy flicker, repeated frames, strong noise, high ISO, underwater, shadows, old
   film and more), and profiles you can save and load as JSON.
 
-**Test on real footage.** Three live-action shots from *Tears of Steel*, 640×360 at native resolution, with
+**Test on real footage.** Three live-action shots from *Tears of Steel*, 640×360 crops of the 1920×800 release, not scaled, with
 simulated camera sensor noise added (light-dependent, slightly correlated, new noise every frame). Each result is
 compared with the clean frame. PSNR in dB, average of 8 frames in the middle of a 16-frame render. Flicker is the
 frame-to-frame change of the error on flat areas: lower is steadier.
