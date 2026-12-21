@@ -57,13 +57,33 @@ Tick **restore camera footage** (Cleanup tab), or press **Auto camera**, for dis
 motion vectors: phone and camera clips, scans, tapes.
 
 - **Noise profile:** measured per frame, or built once from a flat region you draw in the Viewer, or locked.
-- **Short temporal window:** up to 5 frames each side, used only where they agree with the frame. Moving objects
-  do not smear, and a cut to another shot is detected so the frames of the other shot are left out.
+- **Short temporal window:** up to 5 frames each side, used only where they agree with the frame, so moving objects
+  stay sharp; very fast motion, like a mouth opening, can lag slightly behind. A cut to another shot is detected so the frames of the other shot are left out.
 - **Tape and old footage:** steadies the jitter of video lines, reduces frame and local flicker, repairs dust and
   scratches from both sides of the frame, and reduces periodic interference.
 - **Colour:** reduces colour speckles and blotches, and keeps the colour detail that the nearby frames confirm.
 - **Presets** for common footage (heavy flicker, repeated frames, strong noise, high ISO, underwater, shadows, old
   film and more), and profiles you can save and load as JSON.
+
+**Test on real footage.** Three live-action shots from *Tears of Steel*, 640×360 at native resolution, with
+simulated camera sensor noise added (light-dependent, slightly correlated, new noise every frame). Each result is
+compared with the clean frame. PSNR in dB, average of 8 frames in the middle of a 16-frame render. Flicker is the
+frame-to-frame change of the error on flat areas: lower is steadier.
+
+| Shot | Noisy | Core | Spectral | **Spectral + Auto camera** | Flicker, noisy / Auto camera |
+|---|---|---|---|---|---|
+| Canal, two actors | 23.57 | 26.16 | 29.80 | **30.96** | 47.1 / 6.3 |
+| Faces, fast head move | 23.02 | 24.42 | 29.04 | **31.46** | 65.3 / 5.7 |
+| Close-up, mechanical arm | 25.16 | 29.16 | 32.33 | **33.61** | 30.6 / 5.2 |
+
+Use Spectral with **Auto camera** on footage: Core is made for CG renders.
+
+![Footage: noisy, Cleanly with Auto camera, clean frame](images/compare_camera_canal.png)
+
+![Footage close-up: noisy, Cleanly with Auto camera, clean frame](images/compare_camera_close.png)
+
+*Tears of Steel* footage (CC) Blender Foundation | [mango.blender.org](https://mango.blender.org), CC BY 3.0.
+The noise is ours; the clean frames are the film as released.
 
 ### Generic mode
 
