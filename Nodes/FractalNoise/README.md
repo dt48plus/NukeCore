@@ -4,9 +4,9 @@
 
 ![Four of the 17 fractal types: Basic, Swirly, Rocky, Strings](images/hero.png)
 
-`v1.0.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · GPU (BlinkScript) or CPU · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
+`v1.1.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · GPU (BlinkScript) or CPU · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
 
-**[Download FractalNoise v1.0.0](../../../../releases/tag/FractalNoise-v1.0.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/draw/fractalnoise/)
+**[Download FractalNoise v1.1.0](../../../../releases/tag/FractalNoise-v1.1.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/draw/fractalnoise/)
 
 ---
 
@@ -42,7 +42,7 @@ For a noise that sticks to 3D geometry, see [P_FractalNoise](../P_FractalNoise/R
 
 ## Install
 
-1. Download `FractalNoise-v1.0.0.zip` from the [release](../../../../releases/tag/FractalNoise-v1.0.0) and unzip it. It holds
+1. Download `FractalNoise-v1.1.0.zip` from the [release](../../../../releases/tag/FractalNoise-v1.1.0) and unzip it. It holds
    `README.txt` and a `.nuke` folder.
 2. Copy the `gizmos` folder inside it into your own `.nuke` folder (Windows: `C:\Users\<you>\.nuke`). Say yes
    if Windows asks to merge the folders.

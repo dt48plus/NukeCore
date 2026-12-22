@@ -4,9 +4,9 @@
 
 ![One CG shot (src) matched to four references: sunset, forest, overcast city, night, with the Tone Match mode](images/hero.png)
 
-`v1.0.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · GPU (BlinkScript) or CPU · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
+`v1.1.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · GPU (BlinkScript) or CPU · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
 
-**[Download SmartGrade v1.0.0](../../../../releases/tag/SmartGrade-v1.0.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/colour/smartgrade/)
+**[Download SmartGrade v1.1.0](../../../../releases/tag/SmartGrade-v1.1.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/colour/smartgrade/)
 
 ---
 
@@ -52,7 +52,7 @@ Every knob has a tooltip, and the **?** of the panel explains every mode.
 
 ## Install
 
-1. Download `SmartGrade-v1.0.0.zip` from the [release](../../../../releases/tag/SmartGrade-v1.0.0) and unzip it. It holds
+1. Download `SmartGrade-v1.1.0.zip` from the [release](../../../../releases/tag/SmartGrade-v1.1.0) and unzip it. It holds
    `README.txt` and a `.nuke` folder.
 2. Copy the `gizmos` folder inside it into your own `.nuke` folder (Windows: `C:\Users\<you>\.nuke`). Say yes
    if Windows asks to merge the folders.
