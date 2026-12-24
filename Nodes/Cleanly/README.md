@@ -1,46 +1,66 @@
 # Cleanly
 
-**A denoiser for Nuke.** Cleanly removes the noise from CG renders and restores camera and video footage. It keeps
-edges, fine textures and thin geometry intact.
+**A denoiser for Nuke.** Cleanly takes the noise out of CG renders and out of camera footage. It keeps edges, fine
+texture and thin lines, and the picture stays steady from one frame to the next.
 
-![A 32 spp render on the left, the same frame through Cleanly on the right](images/hero.png)
+![A noisy render on the left of the line, the same frame cleaned by Cleanly on the right](images/hero.png)
 
-`v1.0.0` · Nuke 16.0 and later · Windows 10/11 · NVIDIA GPU (CUDA), or CPU · free · by **Ilhan Turan**
-([ilhanturan.fr](https://ilhanturan.fr))
+`v1.0.0` · Nuke 16 and 17 · tested on Nuke 16.0 and 17.1, Windows 11 · NVIDIA GPU (CUDA), or CPU · free · by
+**Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
+
+**[Download Cleanly v1.0.0](../../../../releases/tag/Cleanly-v1.0.0)**
 
 ---
 
 ## Two engines
 
-| Engine | Made for | Built on |
+One node, two engines. The **source** menu at the top of the panel picks one.
+
+| source | Made for | What to plug in |
 |---|---|---|
-| **Core** | CG renders: beauty and light passes | [Intel Open Image Denoise](https://www.openimagedenoise.org/) 2.5.1 |
-| **Spectral** | Camera and video footage, and renders without albedo or normal passes | Cleanly's own denoiser, not based on OIDN |
+| **Core (CG render)** | CG renders and their light layers. A new node starts on it. | The render. Add albedo, normals and motion vectors when you have them. |
+| **Spectral (camera)** | Anything filmed: cameras, phones, tape, film. | The footage, nothing else. |
 
-**Core** gives OIDN clean guides first: it denoises the albedo and normal passes before using them. It then runs
-OIDN on up to 8 flipped and rotated copies of the frame and averages them. It also finds the grain left by
-gaussian pixel filters (Arnold, V-Ray), which OIDN alone does not remove.
+**Core** is built on [Intel Open Image Denoise](https://www.openimagedenoise.org/) 2.5.1 (OIDN) and on what Spectral
+does best. Cleanly adds three things to OIDN:
 
-**Spectral** measures the noise of the footage by brightness and by detail size, then cleans each frame with the
-frames around it.
+- The picture is cleaned several times, turned or mirrored another way each time, and the results are averaged. Fewer
+  blotches are left.
+- The 4 frames before and the 4 frames after are moved onto the frame, with the motion search of Spectral when the
+  render has no motion vectors, and used where they agree with it.
+- Detail that comes back from frame to frame is kept. The frames are cleaned together in two more ways, by OIDN and by
+  the frequency step of Spectral, and a small table learned on our own CG scenes says how much of each to use, for each
+  small area and each size of detail. Needles and fine texture keep more of their detail than when each frame is
+  cleaned alone.
 
-Core is the default engine of a new node.
+**Spectral** is Cleanly's own engine. There is no OIDN in it. It reads the noise of every frame, by brightness and by
+size of grain, so you have no sample of noise to select. It also repairs old footage: rows of a tape that slipped
+sideways, light that pulses, dust and scratches. What you get: even areas without grain or blotches, a
+picture that holds still from frame to frame, lines that stay straight and whole, and detail at the strength it had in
+the shot. Nothing is sharpened unless you ask for it.
 
 ## Results
 
-Four CG scenes, 640×360, 8 frames each, rendered at 32 samples and compared with the same frames at 4096
-samples. PSNR in dB on the tonemapped image, average of the 8 frames. Higher is better.
+### CG renders
 
-| Cleanly setting | Detail | Depth of field | Fog | Interior | **Average** |
+Four CG scenes, 640×360, 8 frames each, rendered at 32 samples and compared with the same frames at 4096 samples.
+PSNR in dB on the tonemapped image, average of the 8 frames. It says how close a picture is to the reference: higher
+is better. All settings are at their defaults.
+
+| What is plugged in | Detail | Depth of field | Fog | Interior | **Average** |
 |---|---|---|---|---|---|
-| Noisy input (32 spp) | 42.82 | 41.06 | 39.89 | 29.77 | 38.39 |
-| Core, temporal, albedo + normals + motion vectors | 54.62 | 53.15 | 54.53 | 43.63 | **51.48** |
-| Core, albedo + normals | 54.63 | 53.00 | 54.26 | 43.52 | 51.35 |
-| Core, beauty only | 50.41 | 51.07 | 54.19 | 42.89 | 49.64 |
-| Spectral, beauty only | 44.95 | 46.59 | 47.90 | 37.71 | 44.29 |
+| Noisy input (32 samples) | 42.82 | 41.06 | 39.89 | 29.77 | 38.39 |
+| Core, beauty only | 51.41 | 51.62 | 54.74 | 43.33 | 50.28 |
+| Core, albedo + normals | 55.24 | 53.49 | 55.01 | 43.96 | 51.93 |
+| Core, albedo + normals + motion vectors | 55.83 | 53.65 | 55.01 | 43.85 | **52.08** |
+| Spectral, beauty only | 50.70 | 49.98 | 52.91 | 41.81 | 48.85 |
 
-On CG renders, use Core with albedo and normal AOVs. Temporal adds little to the score on these scenes, but it
-steadies the result over time.
+- Albedo and normals add 1.7 dB on average. Render them if you can.
+- Motion vectors add 0.2 dB on average: 0.6 on Detail, 0.2 on Depth of field, nothing on Fog, and 0.1 less on Interior.
+  Without them, Core searches the motion in the picture.
+- On a render, use Core even when the beauty is all you have. Spectral is there for footage.
+
+The dB written on the three pictures below is that of the frame shown. The table gives the average of the 8 frames.
 
 **Detail:** fine textures and thin geometry.
 ![Detail: noisy, Cleanly, reference](images/compare_detail.png)
@@ -51,68 +71,205 @@ steadies the result over time.
 **Interior:** caustics through glass, soft shadows.
 ![Interior: noisy, Cleanly, reference](images/compare_interior.png)
 
-## Camera and video footage
+### Camera footage
 
-Tick **restore camera footage** (Cleanup tab), or press **Auto camera**, for display RGB footage with no guides or
-motion vectors: phone and camera clips, scans, tapes.
+**Footage:** a dark training simulator, lit by its screens (shown 2 stops brighter), and a young eagle with its wings
+open (shown 1 stop brighter).
+![Camera footage: as shot, and cleaned by Cleanly](images/compare_camera.png)
 
-- **Noise profile:** measured per frame, or built once from a flat region you draw in the Viewer, or locked.
-- **Short temporal window:** up to 5 frames each side, used only where they agree with the frame, so moving objects
-  stay sharp; very fast motion, like a mouth opening, can lag slightly behind. A cut to another shot is detected,
-  so the frames of the other shot are left out.
-- **Tape and old footage:** steadies the jitter of video lines, reduces frame and local flicker, repairs dust and
-  scratches from both sides of the frame, and reduces periodic interference.
-- **Colour:** reduces colour speckles and blotches, and keeps the colour detail that the nearby frames confirm.
-- **Presets** for common footage (heavy flicker, repeated frames, strong noise, high ISO, underwater, shadows, old
-  film and more), and profiles you can save and load as JSON.
+There is no score here: footage has no clean version to compare it with.
 
-### Generic mode
+## Quick start
 
-For footage where only part of the brightness range can be measured, such as a dark shot with one plain wall.
-Draw a flat region in the Viewer (at least 32 × 32 pixels) and press **Build profile**. Cleanly measures the noise
-in each of the eight brightness ranges that the region covers. It fills the other ranges from a typical noise
-curve of the family you pick: **sensor** (digital cameras and phones), **TV** (video and tape) or **film**.
-The measured ranges always win, and the filled ones are only a starting point you can adjust by hand.
-**adapt to footage** lets the profile follow the stable areas of each frame, and **protect detail** keeps fine
-luminance detail in its short temporal window. The presets *Generic sensor*, *Generic TV* and *Generic film* set
-it all up in one click.
+**A render**
+
+1. Put Cleanly right after the Read, before any resize or blur. Leave **source** on *Core (CG render)*.
+2. Albedo, normals and motion vectors in the same EXR are found by their names. If they are in another EXR, plug it
+   in **utility**. The **Inputs** tab says what was found.
+3. Set **view** to *before / after* to judge, then back to *result*.
+
+**A plate**
+
+1. Put Cleanly right after the Read, before any grade, resize or retime.
+2. Set **source** to *Spectral (camera)*. Leave **input space** on *scene linear (render)* if Nuke linearized the
+   plate when it read it, which is the usual case.
+3. Judge it in motion, not on one frame.
+
+**When the result is not right**
+
+| What you see | What to change |
+|---|---|
+| Grain is left on a plate | Raise **denoise strength**, to about 1.4. With **control** on *Advanced* you can raise one size or one brightness only. |
+| Noise is left on a render | Lower **keep detail**. |
+| Almost all the noise is left on a render | The render was enlarged or softened before the node, and Core takes the spread noise for detail. Move Cleanly up, right after the Read. |
+| Fine texture goes with the grain | Lower **denoise strength**, to about 0.7, or raise **keep detail**. |
+| A still area boils | Raise **noise tolerance**. On a plate you can raise **radius** too. |
+| Moving detail smears | Lower **noise tolerance**. |
+| Soft patches stay on the sky of a plate | Raise **broad noise**. |
+| A glint, a flash or the rain is gone from a plate | Set **dust and scratches** to 0. |
+| A render loses fine texture | Check in the **Inputs** tab that albedo and normals were found. |
+| White dots stay on a render | Tick **remove fireflies**. |
+| It looks like plastic | Give a little grain back with **grain kept**. |
+| Fine soft grain stays on smooth fog or on a plain sky in a render | Core did not find the pixel filter of the renderer there. Clean that layer with *Spectral*. |
 
 ## Features
 
-- **Temporal:** steadies the result over time, along your motion vectors or, without them, by optical flow.
-- **Light layers:** cleans up to 10 light passes or AOVs with the beauty. Layers that add up to the beauty still add
-  up to it after cleaning.
-- **Frames:** clean the whole sequence, a range, or a single frame.
-- **Fireflies:** pulls isolated very bright pixels down, and can repair isolated dark pixels.
-- **Grain kept and sharpening:** give back some grain, or sharpen, per detail size, without halos.
-- **Analyze:** measures the noise of the input and suggests settings.
-- **Views:** compare the input with the result, and see the removed noise, the defects found and the light
-  correction.
+- **Nearby frames:** each frame is cleaned with the ones around it, used only where they agree with it. The
+  frames from the other side of a cut are left out.
+- **Light layers:** up to 10 light layers of the EXR are cleaned with the beauty. When they add up to the beauty, Core
+  makes their sum follow the cleaned beauty.
+- **Dust and scratches:** marks that are on one frame only are filled from the frames before and after.
+- **Fireflies:** single pixels that are far too bright are repaired, and light is given back around them.
+- **Grain and sharpening:** give back a share of the original grain, or sharpen by size of detail, without halos.
+- **Views:** before and after on one picture, the removed noise, and a map of what was repaired.
+- **Frames:** clean the whole clip, a range or a single frame. The other frames pass through.
+- **High values:** in scene linear, values above 1 are kept, and so are colours with one channel below 0.
+- **No silent failure:** when the plugin, the beauty layer or a frame of the clip is missing, the render stops with a
+  message.
 
-Every knob has a tooltip.
+## Inputs and layers
 
-## Knobs
-
-| Tab | What you set there |
+| Input | What to plug in |
 |---|---|
-| **Cleanly** | Denoise or fireflies only, engine, input space (scene linear or display), denoise strength (0 to 4), mix. Advanced: quality, refine (1, 2, 4 or 8 passes), luminance and chrominance mix, frames to clean. Analyze, filter noise, smooth flat areas, view. |
-| **Temporal** | Temporal on or off, radius, keep detail. With motion vectors: strength. Without: noise level, steady light. For footage: optical flow, temporal cleanup, colour detail, near duplicates, frame flicker, local flicker, dust and scratches. |
-| **Cleanup** | Camera restoration, Auto camera, noise profile and its region, noise level. Advanced: presets, saved profiles, the eight brightness ranges of the noise curve, residual luma, colour blotches, broad noise, fine grain, interference. |
-| **Detail** | Sharpening of fine, medium and large detail, with over-sharpening prevention. Grain given back per detail size, luma and chroma. |
-| **Inputs** | Beauty layer, albedo, normal and motion vector layers, guides, denoise alpha, light layers to clean, device, GPU and cache budgets. |
+| **src** | The picture to clean. The only input you need. |
+| **utility** | Optional, for Core. An EXR that holds albedo, normals and motion vectors, or some of them. Leave it empty when they are layers of src. |
+| **mask** | Optional. Its alpha says where the cleaning applies. |
+
+Core finds the layers by their names, in **utility** first, then in **src**. The **Inputs** tab writes what it found
+beside each one, and lets you pick another.
+
+| Layer | Names that are found | What it does |
+|---|---|---|
+| Albedo | `denoise_albedo`, `denoising_albedo`, `diffuse_albedo`, `albedo`, `diffuse_color`, `diff_col` | The surface colour without light. With it, Core can tell texture from noise. |
+| Normals | `denoise_normal`, `denoising_normal`, `N`, `nn`, `normal`, `normals` | The direction of each surface. It keeps bumps, and the edges between objects. Used only together with an albedo. |
+| Motion vectors | `motion_vector`, `motion_vectors`, `motion`, `vector`, `mv`, `velocity`, `motion_extra`, or Nuke's `forward` and `backward` | Where each point goes from one frame to the next. XY points to the previous frame, ZW to the next. A single pair is enough. |
+
+- **Motion vectors:** in pixels or in screen units, with either sign. Cleanly finds out on each frame. When they do not
+  fit the picture, Core leaves them out and searches the motion itself.
+- **Seed:** let the renderer change its noise on every frame. When the noise is the same on every frame, the frames
+  around bring nothing new. Core sees it, and does not take that noise for detail.
+- **Light layers:** tick **clean light layers** and list them. With Core they use the albedo, normals and motion
+  vectors of the beauty. With Spectral each layer is cleaned like a picture of its own.
+- **Alpha:** it passes through untouched, unless you tick **denoise alpha** (Core only).
+- **Handles:** the first and last frames of a clip have fewer frames around them. Keep handles if you can: 4 frames on
+  each side with Core. Spectral reads 10 frames before and 7 after at the default **radius**, 12 and 9 on a tape, and
+  more when frames are repeated.
+
+## Settings
+
+Start with **denoise strength** and **keep detail**. Everything else can stay at its default. The panel shows the
+settings of the engine you picked, and every one has a tooltip.
+
+### Cleanly tab
+
+| Setting | Default | What it does |
+|---|---|---|
+| **source** | Core (CG render) | What the picture is. *Core* is for CG renders: albedo, normals and motion vectors help it. *Spectral* is for anything filmed: it works from the picture alone. On camera footage Core leaves flicker, so use Spectral there. |
+| **control** | Auto | Spectral only. *Auto*: every strength is set for you, and **denoise strength** and **keep detail** are enough. *Advanced*: opens one slider for each kind of noise. With all of them at 1 the picture is the same as in Auto. Back in Auto, they keep their values and are not used. |
+| **input space** | scene linear (render) | How the picture arrives in the node. *scene linear*: EXR renders, and plates that Nuke has already linearized, which is the usual case. *display*: a picture that looks right in the Viewer without a viewer transform. The result comes back in the space you gave. |
+| **denoise strength** | 1 (0 to 4) | How much noise goes. 0 leaves all of it, 1 is the normal result. The repairs that are on, such as **dust and scratches**, work at 0 too, but the rows of a tape that slipped stay where they are. With Spectral it multiplies the noise that was read on each frame: about 1.4 if grain is left, about 0.7 if fine texture goes with the grain, about 0.35 for a single frame full of texture. With Core, 1 is the whole result and more changes nothing. |
+| **keep detail** | 0.5 (0 to 1) | More keeps fine texture, and a little noise with it. Less is smoother. 0.5 is the normal result. With Core the detail comes from the nearby frames, so this does nothing when they are not used. |
+| **mix** | 1 (0 to 1) | Blend of the input (0) and the result (1). The alpha of the mask input multiplies it. |
+
+Noise by size, by brightness and from frame to frame: Spectral only, with **control** on *Advanced*.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **fine grain** | 1 (0 to 2) | Noise of 1 to 3 pixels. 0 leaves it as shot, 1 is automatic, 2 also takes what can still be seen of it on even areas. |
+| **medium grain** | 1 (0 to 2) | Noise of 4 to 9 pixels, such as ripples and compression marks. 0 leaves it as shot, 1 is automatic, 2 cleans harder. |
+| **coarse grain** | 1 (0 to 1) | Noise of 10 pixels and more. 0 leaves it as shot, 1 is automatic and the most. For patches that stay on skies and walls, use **broad noise** in the Repair tab. |
+| **colour noise** | 1 (0 to 2) | Colour specks and small colour patches of all sizes. 0 leaves them as shot, 1 is automatic, 2 cleans harder. |
+| **shadows**, **midtones**, **highlights** | 1 (0 to 2) | How hard the dark, the middle and the bright parts are cleaned. They multiply the sizes above. Raise **shadows** when noise is left in the dark only. |
+| **small dots** | 1 (0 to 2) | Dots and specks that live on one frame only. 0 leaves them, 1 is automatic, 2 takes stronger ones too, and small glints with them. |
+| **steadiness** | 1 (0 to 2) | How much the cleaned frames around calm this one. Lower it if fine moving texture smears. Raise it if a still area shimmers. |
+
+Colour and quality: Core only.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **luminance**, **chrominance** | 1 (0 to 1) | Share of the brightness correction, and of the colour correction, that is used on the beauty. 1 is all of it. |
+| **quality** | high | *high* is for final renders, *balanced* and *fast* are for previews. |
+| **refine** | 8x (best) | The picture is cleaned 8, 4, 2 or 1 times, turned another way each time, and the results are averaged. More passes: fewer blotches, more fine detail, more time. |
+| **filter noise** | auto (detect) | A wide pixel filter in the renderer spreads the noise over the pixels next to it, and that noise is then taken for detail. *auto* looks for this, undoes the filter before the cleaning and puts it back after. It does not undo a resize or a blur made before the node. *off* never does. |
+
+Output: both engines.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **view** | result | *result*: the cleaned picture. *before / after*: the input on the left half, the result on the right half. *removed noise*: the input minus the result, four times stronger, around grey. Put it back on *result* before you render. |
+| **frames** | all | The frames that are cleaned. The others pass through untouched and cost nothing. The frames around a cleaned one are still read. |
+| **first**, **last** | from the script | The first and the last frame cleaned, with **frames** on *range*. They take the range of the script when you pick *range*. |
+| **frame**, **current frame** | from the script | The frame cleaned, with **frames** on *single frame*. The button takes the frame you are looking at. |
+| **Cleanly v1.0.0 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
+
+### Temporal tab
+
+| Setting | Default | What it does |
+|---|---|---|
+| **use nearby frames** | on | Reads the frames before and after, moves them onto this one and cleans with all of them. Off: each frame is cleaned alone. |
+| **radius** | 2 (1 to 5) | How far the cleaning looks: 2 uses the 4 frames before and the 4 after. More: cleaner still areas, and slower. Core stops at 4 frames on each side. Spectral reads a few more, to find the dust. |
+| **noise tolerance** | 0 (-0.5 to 1) | How different a nearby frame may be and still be used. Raise it if noise still boils. Lower it if moving detail smears. |
+| **tracking in use** | a readout | Shows how the nearby frames are moved onto this one: by your motion vectors, or by optical flow, which is a search of the motion in the picture. Core checks the vectors on each frame and searches the motion itself when they do not fit the picture. |
+| **frame flicker** | 0 (0 to 1) | Spectral only. Evens out brightness jumps of the whole frame. A slow fade stays. Check the flashes that are meant to be there: a weak one is evened out too. At 0, a jump of a few percent on one frame alone still goes, as on old film. It does nothing when **use nearby frames** is off. |
+| **skip near duplicates** | on | Spectral only. Leaves out nearby frames that are almost copies of this one: they bring the same noise again. |
+
+### Detail tab
+
+| Setting | Default | What it does |
+|---|---|---|
+| **grain kept** | 0 (0 to 1) | Share of the original grain given back, all sizes. A little avoids a plastic look. |
+| **luma fine**, **luma medium**, **luma coarse** | 0 (0 to 1) | Core only. Share of the brightness grain given back, by size: 1 to 2 pixels, 3 to 6 pixels, larger. Added to **grain kept**. |
+| **chroma fine**, **chroma medium**, **chroma coarse** | 0 (0 to 1) | Core only. The same for the colour noise. Rarely wanted. |
+| **fine**, **medium**, **large** | 0 (0 to 2.5) | Sharpens the cleaned picture, by size: the finest detail, 1 to 2 pixels, 2 to 4 pixels. Start with **fine**. |
+| **prevent over-sharpening** | on | Keeps each pixel within the range of the pixels next to it, so that no halo appears around edges. |
+
+### Repair tab
+
+| Setting | Default | What it does |
+|---|---|---|
+| **remove fireflies** | off | Repairs single pixels much brighter than what is around them, before the cleaning. A real glint one pixel wide is taken too: check with **show repairs in the Viewer**. |
+| **repair dark pixels** | off | Repairs single dark pixels inside an even area. |
+| **threshold (stops)** | 3 (1 to 8) | How far a pixel must be from what is around it to be repaired, in stops. Lower repairs more pixels. |
+| **keep energy** | 1 (0 to 1) | Share of the light taken from the fireflies that is given back around them. A lone one gives back only a little, so that no spot is left. |
+| **dust and scratches** | 1 (0 to 2) | Spectral only. Takes out marks that are on one frame only, such as dust, dots and scratches, and fills them from the frames before and after. Rows of a tape that slipped sideways are put back. 0: off, for the rows too. 1: careful, only the marks that are sure. 2: full strength, doubtful ones too, and some glints and thin moving things with them. A light that is on for one frame only can go too: check with **show repairs in the Viewer**, and use 0 for flashes, reflections and rain. |
+| **interference** | 0 (0 to 1) | Spectral only. Removes regular horizontal bands. Check fabric and stripes before you raise it. |
+| **colour blotches** | 1 (0 to 1) | Spectral only. Removes the colour patches that are left after the cleaning. 1 is the normal result, 0 leaves them. |
+| **broad noise** | 0 (0 to 1) | Spectral only. Removes large soft patches on even areas. Check skies and gradients. |
+| **show repairs in the Viewer** | off | Shows in white where pixels were repaired, instead of the picture. Turn it off before you render. |
+
+### Inputs tab
+
+| Setting | Default | What it does |
+|---|---|---|
+| **beauty** | rgb | The layer of src to clean. The result goes back into the same layer. |
+| **albedo** | none | Core only. The surface colour without light. *none*: found by its name, in utility first, then in src. |
+| **normal** | none | Core only. The direction of each surface. Used only together with an albedo. *none*: found by its name, in utility first, then in src. |
+| **tracking** | Auto | Core only. *Auto*: motion vectors if utility or src has some, else optical flow. *utility RGBA*: the picture on utility is the vectors. *Optical flow*: vectors are ignored. |
+| **motion vectors** | none | Core only. XY points to the previous frame, ZW to the next. A single pair serves both ways. *none*: found by its name, in utility first, then in src. |
+| **guides** | prefilter (recommended) | Core only. What to do with the albedo and the normals. *prefilter*: they are cleaned first. *already clean*: they have no noise and are used as they are. *noisy, no prefilter*: used with their noise, faster and less exact. *ignore*: not used. |
+| **denoise alpha** | off | Core only. Cleans the alpha too, for hair, fog and motion blur. It adds to the render time. |
+| **clean light layers (max 10)** | off | Off: only the beauty is cleaned, the other layers pass through. On: the layers listed below it are cleaned too. |
+| **layers**, **choose...** | empty | The layers of src to clean, with spaces between them: light groups, diffuse, specular. Not for data such as position or depth. 10 at most. The button opens a list where you tick them. |
+| **device** | auto (GPU, else CPU) | *auto*: the NVIDIA card. The CPU makes the frames that the card cannot, and the node says so. *CPU*: the processor only. *CUDA*: the card only, and an error instead of the CPU. |
+| **GPU budget (MiB)** | 0 | The most video memory Cleanly may use. 0: chosen for you. |
+| **frame cache (MiB)** | 0 | The most memory for the frames kept between two renders. 0: chosen for you. |
+| **OIDN memory (MiB)** | 0 | Core only. Memory target of Intel Open Image Denoise (OIDN). 0: chosen for you. |
+| **refresh report** | a button | Shows the memory used by the last frame. It renders nothing. |
 
 ## Install
 
-1. Download `Cleanly-v1.0.0.zip` and unzip it. It holds a `README.txt` and a `.nuke` folder.
-2. Copy the `gizmos` folder inside that `.nuke` folder into your own `.nuke` folder (Windows:
-   `C:\Users\<you>\.nuke`). Say yes if Windows asks to merge the folders.
+1. Download `Cleanly-v1.0.0.zip` from the [release](../../../../releases/tag/Cleanly-v1.0.0) and unzip it. It holds
+   `README.txt` and a `.nuke` folder.
+2. Copy the `gizmos` folder inside it into your own `.nuke` folder (Windows: `C:\Users\<you>\.nuke`). Say yes if
+   Windows asks to merge the folders.
 3. Open `init.py` in your `.nuke` folder (create it if it does not exist) and add these lines. The first one is
    needed only once, for all your dt48plus nodes:
    ```python
    nuke.pluginAddPath('./gizmos/dt48plus')
    nuke.pluginAddPath('./gizmos/dt48plus/Cleanly')
    ```
-4. Restart Nuke. Cleanly is in the dt48plus menu of the Nodes toolbar, or press Tab and type `Cleanly`.
+4. Restart Nuke. Press Tab in the Node Graph and type `Cleanly`, or find it in the **dt48plus** menu of the Nodes
+   toolbar.
 
 ```
 .nuke/gizmos/dt48plus/
@@ -121,24 +278,52 @@ Every knob has a tooltip.
   LICENSE.md                 the licence
   Cleanly/
     Cleanly.gizmo            the node
-    cleanly_gizmo.py         builds the node's inputs, layers and camera tools
-    cleanly_regions.py       suggests a flat region for the noise profile
-    cleanly_profile_stats.py measures the noise in that region
-    knobs.json               the node's knobs
-    menu.py                  hides the engine's own entry from the Nodes menu
-    Cleanly.png              the node's icon
-    Cleanly.ofx.bundle/      the engine, with the OIDN runtime and its licences
+    Cleanly.png              its icon, with a larger copy
+    knobs.json               its settings and their tooltips
+    cleanly_gizmo.pyc        links its inputs and layers to the engine
+    menu.py                  sets up its entry in the Nodes menu
+    THIRD_PARTY_NOTICES.md   what Cleanly is built with
+    Cleanly.ofx.bundle/      the engine, with OIDN and its licences
 ```
 
-**Best results on CG:** render albedo and normal AOVs, and motion vectors for temporal.
+`menu.py`, `dt48plus.png` and `LICENSE.md` are the same in every dt48plus zip: replace them if Windows asks.
+**Update:** close Nuke, delete `gizmos/dt48plus/Cleanly/`, then copy the new one. **Uninstall:** delete that folder and its
+line in `init.py`.
+
+Scripts that use the node open on any machine that has it installed.
+
+## Limits
+
+- A scratch that stays at the same place for several frames is not removed.
+- A light that lives on one frame only can be taken for dust: a photographer's flash, a reflection, a raindrop. Set
+  **dust and scratches** to 0 on these shots.
+- Very small things that move under heavy noise, such as sparks and rain, come out thinner.
+- Footage that is almost clean already can lose a little of its finest texture. Lower **denoise strength** there.
+- One frame alone, with no frames around it, gives a softer result than a sequence.
+- A render that was enlarged or softened before the node can keep almost all its noise with Core. Put Cleanly before any
+  resize or blur.
+- The first frame you look at takes longest: Nuke has to make the frames around it too, about 20 in all with Spectral and
+  9 with Core. After that, each step needs one new frame.
+- Core leaves flicker on camera footage. Use Spectral there.
+- With Core, a place where all the light is below 0 comes out at 0. Spectral keeps it.
+- Spectral can clean a render too, but it can take a full-frame render with a wide pixel filter for footage. Use Core
+  for renders.
+- Denoise a plate before you key it. Spectral can take footage that is already cut out, with a soft alpha, for a render,
+  and cleans it less well.
+- The graphics card must be an NVIDIA one. With another card, or none, the processor does all the work and it takes
+  longer.
+- Windows only. It was tested on Windows 11, with one graphics card (GeForce RTX 4070 Ti) and with the processor alone.
 
 ## Licence
 
-Free for personal, student and commercial work. Decompiling, disassembling or reverse engineering Cleanly, by hand
-or with AI tools, is not allowed. Full terms: [dt48plus Freeware Licence](../../LICENSE.md).
+Free for personal, student and commercial work, under the [dt48plus Freeware Licence](../../LICENSE.md).
 Third-party components: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Credits
 
-Cleanly by **Ilhan Turan** · [ilhanturan.fr](https://ilhanturan.fr) · dt48plus.
-Core is built on Intel Open Image Denoise, © Intel Corporation, Apache License 2.0.
+- Cleanly by **Ilhan Turan** · [ilhanturan.fr](https://ilhanturan.fr) · dt48plus.
+- Core is built on Intel Open Image Denoise, © Intel Corporation, Apache License 2.0.
+- Spectral ends with a small neural network of our own. It was trained on frames of *Tears of Steel* with simulated
+  noise: (CC) Blender Foundation | [mango.blender.org](https://mango.blender.org),
+  [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- Camera footage on this page: NASA, images.nasa.gov
