@@ -1,31 +1,27 @@
 # Cleanly: third-party components
 
 Cleanly itself is covered by the
-[dt48plus Freeware Licence](https://github.com/dt48plus/NukeCore/blob/main/LICENSE.md). It ships with, or is built
-with, the components below, each under its own licence. The licence files of Intel Open Image Denoise and of what it
-brings are inside the download, in `Cleanly.ofx.bundle/Contents/Resources/oidn/`.
+[dt48plus Freeware Licence](https://github.com/dt48plus/NukeCore/blob/main/LICENSE.md). It is built with the
+components below, each under its own licence.
 
-## Intel Open Image Denoise 2.5.1
+## Open Image Denoise 3.0 alpha
 
-Used by Core, the engine for CG renders. Spectral does not use it.
+Used by Core, the engine for CG renders. Spectral, the engine for camera footage, does not use it.
 
 Copyright Intel Corporation. Licensed under the Apache License, Version 2.0
-(http://www.apache.org/licenses/LICENSE-2.0).
-Built from the unmodified v2.5.1 source with the CPU and CUDA devices. The libraries are renamed
-`CleanlyOIDN*.dll` so that they never clash with another copy of OIDN loaded in Nuke.
-Its trained weights are inside `CleanlyOIDN_core.dll`, unchanged.
-Its own third-party notices are in `third-party-programs.txt`: oneTBB, PyTorch, pytorch-msssim, Catch2, CUTLASS and the
-oneAPI DPC++ Compiler.
+(http://www.apache.org/licenses/LICENSE-2.0). The text of that licence is inside the download, in
+`Cleanly.ofx.bundle/Contents/Resources/OIDN_LICENSE.txt`.
 
-## oneAPI Threading Building Blocks (oneTBB) 2022.3.0
+- **Source:** https://github.com/RenderKit/oidn, branch `oidn3`, commit `b5a6e46` of 24 December 2026. There is no
+  release of this version yet.
+- **What Cleanly takes from it:** the design of its network for a single picture, and the trained weights of that network.
+  They are the file `rtvsd_col_alb_nrm_i8.tza` of https://github.com/RenderKit/oidn-weights, commit `8dbb37d`, and they are
+  inside `Cleanly.ofx`. The weights are those that Intel published, unchanged.
+- **What is changed:** the network is a new implementation, written for Cleanly in C++ and CUDA, for NVIDIA cards and for
+  the processor. No library of Intel is in the download. The exposure at which the network sees the picture is set
+  by a rule of our own, which also holds on a black background.
 
-Copyright Intel Corporation. Licensed under the Apache License, Version 2.0. Linked statically into the OIDN
-libraries. Notices: `third-party-programs-oneTBB.txt`.
-
-## NVIDIA CUDA Runtime 12.9
-
-Copyright NVIDIA Corporation. Linked statically into `CleanlyOIDN_device_cuda.dll`, under the NVIDIA CUDA Toolkit End
-User License Agreement (https://docs.nvidia.com/cuda/eula/index.html).
+This implementation is not made or endorsed by Intel.
 
 ## OpenFX 1.5.1 Support Library
 
@@ -51,7 +47,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Training footage of Spectral's network
 
-Spectral, the engine for camera footage, ends with a small neural network made for Cleanly. It was trained on frames of
+Spectral, the engine for camera footage, uses a small neural network made for Cleanly. It was trained on frames of
 the film *Tears of Steel*, with simulated noise added to them.
 
 *Tears of Steel*: (CC) Blender Foundation | https://mango.blender.org. Licensed under Creative Commons Attribution 3.0
