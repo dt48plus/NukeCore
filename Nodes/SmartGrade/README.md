@@ -4,9 +4,9 @@
 
 ![One CG shot (src) matched to four references: sunset, forest, overcast city, night, with the Tone Match mode](images/hero.png)
 
-`v1.1.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · GPU (BlinkScript) or CPU · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
+`v1.2.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
 
-**[Download SmartGrade v1.1.0](../../../../releases/tag/SmartGrade-v1.1.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/colour/smartgrade/)
+**[Download SmartGrade v1.2.0](../../../../releases/tag/SmartGrade-v1.2.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/colour/smartgrade/)
 
 ---
 
@@ -30,13 +30,28 @@
 
 - **Colour Only:** the colours of the grade with the luminance of src.
 - **Frames:** pick the frame of src and one or more frames of ref (`1001`, `1001 1050 1100`, `1001-1100x10`).
-- **Only a Part:** compare a box of each image only, the skin or the sky for example.
+- **Only a Part:** compare a box of each image only, the skin or the sky for example. See below.
 - **Moving Plate:** **Analyze Range** solves every frame of a range against the same ref, smooths it over time and
   keys it, so the grade follows a plate whose light changes.
 - **(Un)premult:** set for you by Analyze when src is premultiplied.
 - **Bake:** writes the grade of the current mode as native Nuke nodes after src (Grade, ColorMatrix, Expression),
   keyed after Analyze Range. Scripts then render without SmartGrade.
 - **Mask:** mask, invert, fringe and mix, as on Nuke's own nodes.
+
+## Comparing only a part
+
+1. Set **Src Area** or **Ref Area** to **box**: the viewer shows that image with a box in its middle. Drag its edges.
+2. Or faster: **Ctrl+Shift+drag** the zone in the viewer, then press **From Viewer**: the box takes that region.
+3. **Analyze** puts the viewer back where it was.
+
+**View** shows src or ref again with its box, **Reset** puts the box back in the middle. Key the box to follow something
+that moves: Analyze Range reads each frame in its own box.
+
+## Values below 0
+
+Reinhard, Lift/Gain, Covariance, MKL, Percentile and Histogram shift the values, so the darkest pixels of src can end
+below 0; Reinhard Lab can too, slightly, on very saturated colours. They are kept, as Nuke's own nodes do: add a Clamp
+after the node if your comp needs none.
 
 ## Inputs
 
@@ -50,9 +65,11 @@ Every knob has a tooltip, and the **?** of the panel explains every mode.
 
 ![The SmartGrade panel](images/panel.png)
 
+*The panel of an earlier version: since 1.2.0, View and From Viewer sit next to Src Area and Ref Area.*
+
 ## Install
 
-1. Download `SmartGrade-v1.1.0.zip` from the [release](../../../../releases/tag/SmartGrade-v1.1.0) and unzip it. It holds
+1. Download `SmartGrade-v1.2.0.zip` from the [release](../../../../releases/tag/SmartGrade-v1.2.0) and unzip it. It holds
    `README.txt` and a `.nuke` folder.
 2. Copy the `gizmos` folder inside it into your own `.nuke` folder (Windows: `C:\Users\<you>\.nuke`). Say yes
    if Windows asks to merge the folders.
