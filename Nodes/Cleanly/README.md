@@ -1,14 +1,30 @@
-# Cleanly
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/logo_dark.svg">
+    <img src="images/logo_light.svg" alt="Cleanly" width="440">
+  </picture>
+</p>
 
-**A denoiser for Nuke.** Cleanly takes the noise out of CG renders and out of camera footage. It keeps edges, fine
-texture and thin lines, and the picture stays steady from one frame to the next.
+<p align="center">
+  <b>A denoiser for Nuke.</b> Cleanly takes the noise out of CG renders and out of camera footage.<br>
+  It keeps edges, fine texture and thin lines, and the picture stays steady from one frame to the next.
+</p>
+
+<p align="center">
+  <b><a href="../../../../releases/tag/Cleanly-v1.0.0">Download v1.0.0</a></b> ·
+  <a href="https://www.ilhanturan.fr/cleanly/cleanly">Website</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#settings">Settings</a> ·
+  <a href="#install">Install</a>
+</p>
 
 ![A noisy render on the left of the line, the same frame cleaned by Cleanly on the right](images/hero.png)
 
-`v1.0.0` · Nuke 16 and 17 · tested on Nuke 16.0 and 17.1, Windows 11 · NVIDIA GPU (CUDA), or CPU · free · by
-**Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
-
-**[Download Cleanly v1.0.0](../../../../releases/tag/Cleanly-v1.0.0)**
+<p align="center">
+  Nuke 16 and 17 · tested on Nuke 16.0 and 17.1, Windows 11 · NVIDIA GPU (CUDA), or CPU · free<br>
+  by <b>Ilhan Turan</b> (<a href="https://ilhanturan.fr">ilhanturan.fr</a>)
+</p>
 
 ---
 
