@@ -31,24 +31,27 @@ Core adds four things around the network:
 
 - The picture is cleaned more than once, turned or mirrored another way each time, and the results are averaged. The
   **refine** menu says how many times.
-- The 4 frames before and the 4 frames after are moved onto the frame, and used where they agree with it. When the
-  render has no motion vectors, Core searches the motion in the picture.
+- Up to 4 frames before and 4 after are moved onto the frame, and used where they agree with it. The **nearby frames**
+  menu says how many. When the render has no motion vectors, Core searches the motion in the picture.
 - Detail that comes back from frame to frame is kept. For this the frames are also cleaned together, by the network and
   by the part of Spectral that cleans each size of grain apart. A very small network of our own, learned on CG scenes,
   says how much of each to use.
 - The finished picture is steadied with those of the frame before and of the frame after, where they show the same thing.
   The **unflicker** setting says how much.
 
-**Spectral** is Cleanly's own engine. There is no OIDN in it. It reads the noise of every frame, by brightness and by
-size of grain, so you have no sample of noise to select. It also repairs old footage: rows of a tape that slipped
-sideways, light that pulses, dust and scratches. What you get: even areas without grain or blotches, a picture that
-holds still from frame to frame, lines that stay straight and whole, and detail at the strength it had in the shot.
-Nothing is sharpened unless you ask for it.
+**Spectral** is Cleanly's own engine. There is no OIDN in it. It reads the noise of every frame by itself, by brightness
+and by size of grain. It also repairs old footage: rows of a tape that slipped sideways, light that pulses, dust and
+scratches. What you get: even areas without grain or blotches, a picture that holds still from frame to frame, lines
+that stay straight and whole, and detail at the strength it had in the shot. Nothing is sharpened unless you ask for it.
+
+With both engines you can also show where the noise is: set **noise** to *Region* and drag a box onto a flat place.
 
 ## Features
 
 - **Nearby frames:** each frame is cleaned with the ones around it, used only where they agree with it. The
   frames from the other side of a cut are left out.
+- **Noise region:** the noise is read by itself. On a hard shot, box a flat place and the engine reads it there, once, for
+  the whole shot.
 - **Unflicker:** what still shimmers from one frame to the next is calmed with the help of the frames around. It is on by
   default, with both engines, and needs no motion vectors.
 - **Light layers:** up to 10 light layers of the EXR are cleaned with the beauty. When they add up to the beauty, Core

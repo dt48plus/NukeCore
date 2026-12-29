@@ -39,7 +39,7 @@ How each one works: [the wiki](wiki/README.md#two-engines).
 
 ## Results
 
-Four CG scenes rendered at 32 samples: 38.39 dB on average as rendered, **51.30 dB** after Core with albedo, normals and
+Four CG scenes rendered at 32 samples: 38.50 dB on average as rendered, **54.52 dB** after Core with albedo, normals and
 motion vectors. Higher is closer to the finished render. Every figure and how it was measured: [Results](wiki/Results.md).
 
 **Footage:** a dark training simulator, lit by its screens (shown 2 stops brighter), and a young eagle with its wings
@@ -96,19 +96,16 @@ The result is not right? See [what to change](wiki/Quick-start.md).
   LICENSE.md                 the licence
   Cleanly/
     Cleanly.gizmo            the node
-    Cleanly.png              its icon, with a larger copy
-    knobs.json               its settings and their tooltips
-    cleanly_gizmo.pyc        links its inputs and layers to the engine
-    menu.py                  sets up its entry in the Nodes menu
-    THIRD_PARTY_NOTICES.md   what Cleanly is built with
-    Cleanly.ofx.bundle/      the engine, with the licence of OIDN and the notices
+    Cleanly.ofx.bundle/      the engine, with the icon, the licence of OIDN and what Cleanly is built with
+    init.py                  its entry in the Nodes menu, and help for projects made with an older Cleanly
 ```
 
 `menu.py`, `dt48plus.png` and `LICENSE.md` are the same in every dt48plus zip: replace them if Windows asks.
 **Update:** close Nuke, delete `gizmos/dt48plus/Cleanly/`, then copy the new one. **Uninstall:** delete that folder and its
 line in `init.py`.
 
-Scripts that use the node open on any machine that has it installed.
+Scripts that use the node open on any machine that has it installed. A script made with an older Cleanly opens too, and its
+node takes the new engine by itself. Its settings are kept. Those that the new version no longer has are left out.
 
 ## Licence
 

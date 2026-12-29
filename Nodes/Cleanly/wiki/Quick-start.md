@@ -23,13 +23,14 @@
 | What you see | What to change |
 |---|---|
 | Grain is left on a plate | Raise **denoise strength**, to about 1.4. With **control** on *Advanced* you can raise one size or one brightness only. |
-| Noise is left on a render | Give Core the albedo and the normals, and keep **use nearby frames** on. |
+| Noise is left, or texture goes, on a shot full of texture or with a coarse grain | Set **noise** to *Region*, and drag the box in the Viewer onto a flat and even place, such as a wall or the sky. The line below the box says what was read there. |
+| Noise is left on a render | Give Core the albedo and the normals, and put **nearby frames** on *8 frames*. |
 | Almost all the noise is left on a render | The render was enlarged or softened before the node, and Core takes the spread noise for detail. Move Cleanly up, right after the Read. |
 | Fine texture goes with the grain | Lower **denoise strength**, to about 0.7, or raise **keep detail**. |
-| A still area boils or shimmers | Keep **use nearby frames** on and **unflicker** at 1. Then raise **noise tolerance**. On a plate you can raise **radius** too. |
+| A still area boils or shimmers | Keep **use nearby frames** on and **unflicker** at 1. On a render, put **nearby frames** on *8 frames*. On a plate, raise **radius**. Then raise **noise tolerance**. |
 | Moving detail smears | Lower **noise tolerance**. |
 | A glint, a flash or the rain is gone from a plate | Set **dust and scratches** to 0. |
 | A render loses fine texture | Check in the **Inputs** tab that albedo and normals were found. |
 | White dots stay on a render | Tick **remove fireflies**. |
 | It looks like plastic | Give a little grain back with **grain kept**. |
-| Fine soft grain stays on smooth fog or on a plain sky in a render | Core did not find the pixel filter of the renderer there. Clean that layer with *Spectral*. |
+| Fine soft grain stays on smooth fog or on a plain sky in a render | Core did not find the pixel filter of the renderer there. Set **noise** to *Region*, with the box on the fog or the sky, or clean that layer with *Spectral*. |

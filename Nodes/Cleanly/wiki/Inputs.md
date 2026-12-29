@@ -31,6 +31,7 @@ beside each one, and lets you pick another.
 - **Light layers:** tick **clean light layers** and list them. With Core they use the albedo, normals and motion
   vectors of the beauty. With Spectral each layer is cleaned like a picture of its own.
 - **Alpha:** it passes through untouched, unless you tick **denoise alpha** (Core only).
-- **Handles:** the first and last frames of a clip have fewer frames around them. Keep handles if you can: 5 frames on
-  each side with Core, or 4 with **unflicker** at 0. Spectral reads 10 frames before and 7 after at the default **radius**,
+- **Handles:** the first and last frames of a clip have fewer frames around them. Keep handles if you can. Core
+  needs half of **nearby frames** on each side, and one more for **unflicker**: 4 on a new node, 5 at *8 frames*.
+  Spectral reads 10 frames before and 7 after at the default **radius**,
   12 and 9 on a tape, and more when frames are repeated.
