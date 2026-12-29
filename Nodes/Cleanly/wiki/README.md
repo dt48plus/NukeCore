@@ -57,7 +57,7 @@ With both engines you can also show where the noise is: set **noise** to *Region
 - **Light layers:** up to 10 light layers of the EXR are cleaned with the beauty. When they add up to the beauty, Core
   makes their sum follow the cleaned beauty.
 - **Repairs:** with Spectral, marks that are on one frame only, such as dust, are filled from the frames before and after.
-  With both engines, tick **remove fireflies** to repair single pixels that are far too bright.
+  With both engines, tick **remove fireflies** to repair bright spots of 1 to some 5 pixels.
 - **Grain and sharpening:** give back a share of the original grain, or sharpen by size of detail, without halos.
 - **High values:** in scene linear, values above 1 are kept, and so are colours with one channel below 0.
 - **No silent failure:** when the plugin, the beauty layer or a frame of the clip is missing, the render stops with a

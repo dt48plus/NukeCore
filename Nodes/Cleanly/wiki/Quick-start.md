@@ -27,10 +27,10 @@
 | Noise is left on a render | Give Core the albedo and the normals, and put **nearby frames** on *8 frames*. |
 | Almost all the noise is left on a render | The render was enlarged or softened before the node, and Core takes the spread noise for detail. Move Cleanly up, right after the Read. |
 | Fine texture goes with the grain | Lower **denoise strength**, to about 0.7, or raise **keep detail**. |
-| A still area boils or shimmers | Keep **use nearby frames** on and **unflicker** at 1. On a render, put **nearby frames** on *8 frames*. On a plate, raise **radius**. Then raise **noise tolerance**. |
+| A still area boils or shimmers | Keep **use nearby frames** on and **unflicker** at 1. On a render, put **nearby frames** on *8 frames*. On a plate, raise **radius**. Then raise **noise tolerance**. On a render of thin leaves, needles or grass, raise **unflicker** over 1. |
 | Moving detail smears | Lower **noise tolerance**. |
 | A glint, a flash or the rain is gone from a plate | Set **dust and scratches** to 0. |
 | A render loses fine texture | Check in the **Inputs** tab that albedo and normals were found. |
-| White dots stay on a render | Tick **remove fireflies**. |
+| White dots stay on a render | Tick **remove fireflies**. If some are left, lower **threshold**, then tick **strong median**. |
 | It looks like plastic | Give a little grain back with **grain kept**. |
 | Fine soft grain stays on smooth fog or on a plain sky in a render | Core did not find the pixel filter of the renderer there. Set **noise** to *Region*, with the box on the fog or the sky, or clean that layer with *Spectral*. |

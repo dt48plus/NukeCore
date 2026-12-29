@@ -49,7 +49,7 @@ Output: both engines.
 | **frames** | all | The frames that are cleaned. The others pass through untouched and cost nothing. The frames around a cleaned one are still read. |
 | **first**, **last** | from the script | The first and the last frame cleaned, with **frames** on *range*. They take the range of the script when you pick *range*. |
 | **frame**, **current frame** | from the script | The frame cleaned, with **frames** on *single frame*. The button takes the frame you are looking at. |
-| **Cleanly v1.0.0 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
+| **Cleanly v1.0.1 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
 
 ## Temporal tab
 
@@ -76,12 +76,16 @@ Output: both engines.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **unflicker** | 1 (0 to 2) | Calms what still shimmers from one frame to the next, with the help of the frames around. 0 turns it off, and over 1 it changes little. It needs nearby frames, and with Core a **keep detail** over 0, but no motion vectors. It works under a locked camera too. With Core it also steadies reflections, which do not move with the surface they lie on. |
+| **unflicker** | 1 (0 to 2) | Calms what still shimmers from one frame to the next, with the help of the frames around. 0 turns it off. 1: the usual choice. The finest detail stays as sharp as it is. 2: the strongest, with Core: for needles, leaves and thin edges that still shimmer at 1. It takes about a fifth more of the shimmer away there, not all of it. While the camera moves they come out a hair softer. With Spectral little changes over 1. It needs nearby frames, and with Core a keep detail over 0, but no motion vectors. It works under a locked camera too. With Core it also steadies reflections, which do not move with the surface they lie on. |
 | **frame flicker** | 0 (0 to 1) | Spectral only. Evens out brightness jumps of the whole frame. A slow fade stays. Check the flashes that are meant to be there: a weak one is evened out too. At 0, a jump of a few percent on one frame alone still goes, as on old film, unless **unflicker** is at 0 too. It does nothing when **use nearby frames** is off. |
-| **remove fireflies** | off | Repairs single pixels much brighter than what is around them, before the cleaning. A real glint one pixel wide is taken too: check with **show repairs in the Viewer**. |
-| **repair dark pixels** | off | Repairs single dark pixels inside an even area. |
-| **threshold (stops)** | 3 (1 to 8) | How far a pixel must be from what is around it to be repaired, in stops. Lower repairs more pixels. |
+| **remove fireflies** | off | Repairs bright spots of 1 to some 5 pixels before the cleaning, in any colour, with the soft rim that the pixel filter of the renderer gives them. Lines, dashes, edges, and lights 3 pixels wide or more stay. One frame alone cannot tell a firefly from a real glint, a lamp or a dot of 1 or 2 pixels, and one that moves can blink: check with show repairs in the Viewer, and raise the threshold. |
+| **repair dark pixels** | off | Repairs dark spots of 1 to some 3 pixels inside an even area. Lines and letters stay. With denoise alpha on, such holes in the alpha too. |
+| **threshold (stops)** | 1.5 (1 to 8) | How far a lone pixel must be from what is around it, in stops: at 1.5, some three times as bright. A wider spot must stand out more, by up to 2 stops. Lower repairs more. 2 or 3 keeps more of the glints and the fine texture, but not a bright dot alone on a dark ground: that goes at any of them. |
 | **keep energy** | 1 (0 to 1) | Core only. Share of the light taken from the fireflies that is given back around them: in a render it belongs to the scene. A lone one gives back only a little, so that no spot is left. It is grey while **remove fireflies** is off. |
+| **strong median** | off | For what remove fireflies leaves: a median on top of it, by the rule and with the settings of the FireflyKiller gizmo. At the same settings it takes out all that the gizmo does, and gives no light back. It looks at the difference in light and not at what is around: the brighter the picture is exposed, the more it takes, and it softens fine texture. Leave it off if you can. |
+| **size (pixels)** | 1 (1 to 3) | How wide the fireflies are that the median takes out. Raise it only if they are wider than a pixel: 1, 2 and 3 look at 3, 5 and 7 pixels a side. |
+| **gain (bright ones)** | 0.5 (0 to 1) | Raise it until the bright fireflies are gone. 0 does nothing. |
+| **gamma (weak ones)** | 0.5 (0.1 to 1) | Raise it for the weaker fireflies. It washes out detail with them. |
 | **dust and scratches** | 1 (0 to 2) | Spectral only. Takes out marks that are on one frame only, such as dust, dots and scratches, and fills them from the frames before and after. Rows of a tape that slipped sideways are put back. 0: off, for the rows too. 1: careful, only the marks that are sure. 2: full strength, doubtful ones too, and some glints and thin moving things with them. A light that is on for one frame only can go too: check with **show repairs in the Viewer**, and use 0 for flashes, reflections and rain. |
 | **interference** | 0 (0 to 1) | Spectral only. Removes fine, weak horizontal bands that come back every 2 to 30 rows or so. Wide bands that roll through the picture stay. Check fabric and stripes before you raise it. |
 | **colour blotches** | 1 (0 to 1) | Spectral only. Removes the colour patches that are left after the cleaning. 1 is the normal result, 0 leaves them. |
@@ -101,6 +105,6 @@ Output: both engines.
 | **clean light layers (max 10)** | off | Off: only the beauty is cleaned, the other layers pass through. On: the layers listed below it are cleaned too. |
 | **layers**, **choose...** | empty | The layers of src to clean, with spaces between them: light groups, diffuse, specular. Not for data such as position or depth. 10 at most. The button opens a list where you tick them. |
 | **device** | auto (GPU, else CPU) | *auto*: the NVIDIA card (GTX 16, RTX 20 or newer). The CPU makes the frames that the card cannot, and the node says so. *CPU*: the processor only. *CUDA*: the card only, and an error instead of the CPU. |
-| **GPU budget (MiB)** | 0 | The most video memory the engine works in. The graphics driver, the repairs and the sharpening take some more beside it. 0: chosen for you. |
-| **frame cache (MiB)** | 0 | The most memory for the frames kept between two renders. 0: chosen for you. |
+| **GPU budget (MiB, 0 = auto)** | 0 | Most video memory the engine works in. The graphics driver, the repairs and the sharpening take some more beside it. 0: chosen for you. |
+| **frame cache (MiB, 0 = auto)** | 0 | Most memory for the frames kept between two renders. 0: chosen for you. |
 | **refresh report** | a button | Shows the memory used by the last frame. It renders nothing. |
