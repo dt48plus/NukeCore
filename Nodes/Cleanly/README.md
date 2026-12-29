@@ -12,7 +12,8 @@
 
 <p align="center">
   <b><a href="../../../../releases/tag/Cleanly-v1.0.0">Download v1.0.0</a></b> ·
-  <a href="https://www.ilhanturan.fr/cleanly/cleanly">Website</a> ·
+  <a href="https://www.ilhanturan.fr/nuke/cleanly">Website</a> ·
+  <a href="https://www.nukepedia.com/tools/plugins/filter/cleanly/">Nukepedia</a> ·
   <a href="wiki/README.md">Wiki</a> ·
   <a href="#install">Install</a>
 </p>
