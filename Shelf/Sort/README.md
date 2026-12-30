@@ -51,7 +51,9 @@ Sort! remembers its settings.
   the gap between two rows.
 - **Separate trees stay apart:** side by side, left to right as they were.
 - **The top-left corner stays put**, so the tree does not jump away in the Node Graph.
-- **Only places change:** wires, knobs and the selection stay as they were. Backdrops are not moved.
+- **Only places change:** wires, knobs and the selection stay as they were.
+- **Backdrops:** a selected Backdrop is a block. Its nodes are sorted inside, and it is fitted around them. A Backdrop
+  that is not selected stays as it is.
 
 The Dots Sort! adds are called `SortDot1`, `SortDot2`... The next run reuses them and removes the ones it no longer
 needs.
