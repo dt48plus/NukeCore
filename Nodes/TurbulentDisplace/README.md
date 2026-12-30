@@ -2,13 +2,11 @@
 
 **Fractal distortion for Nuke.** Bends the image with animated noise: turbulence, bulges, twists and waves.
 
-![The demo scene, then the Turbulent and Twist displacements](images/hero.png)
+![The Turbulent, Twist and Bulge displacements](images/hero.png)
 
 `v1.0.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · GPU (BlinkScript) or CPU · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
 
 **[Download TurbulentDisplace v1.0.0](../../../../releases/tag/TurbulentDisplace-v1.0.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/transform/turbulentdisplace/)
-
-**This is the rewritten 1.0.0** (30 December 2026): a new engine with its own look. A script made with an earlier download opens with the same settings and renders a different picture: keep the old file for shots in progress.
 
 ---
 

@@ -8,8 +8,6 @@
 
 **[Download P_FractalNoise v1.0.0](../../../../releases/tag/P_FractalNoise-v1.0.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/draw/p_fractalnoise/)
 
-**This is the rewritten 1.0.0** (30 December 2026): a new engine with its own look. A script made with an earlier download opens with the same settings and renders a different picture: keep the old file for shots in progress.
-
 ---
 
 ## What it does
