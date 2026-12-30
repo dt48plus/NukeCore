@@ -6,7 +6,7 @@ folder of your `.nuke`.
 | Tool | What it does | Download |
 |---|---|---|
 | [**AutoTree**](AutoTree/README.md) | Builds the comp tree of a CG render | [AutoTree v1.1.0](../../../releases/tag/AutoTree-v1.1.0) |
-| [**Sort!**](Sort/README.md) | Tidies the selected nodes | [Sort! v1.0.0](../../../releases/tag/Sort-v1.0.0) |
+| [**Sort!**](Sort/README.md) | Tidies the selected nodes | [Sort! v1.1.0](../../../releases/tag/Sort-v1.1.0) |
 | [**ScaleTree**](ScaleTree/README.md) | Spreads, tightens, flips, aligns and spaces the selected nodes | [ScaleTree v1.0.0](../../../releases/tag/ScaleTree-v1.0.0) |
 
 Nuke 16.0 and later · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
