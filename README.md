@@ -13,11 +13,11 @@ Two kinds of tools live here:
 | Node | What it does | Nuke | Version | Nukepedia |
 |---|---|---|---|---|
 | [**Cleanly**](Nodes/Cleanly/README.md) | Denoiser for CG renders and camera footage, on the GPU or the CPU | 16.0+ | 1.0.1 | [page](https://www.nukepedia.com/tools/plugins/filter/cleanly/) |
-| [**FractalNoise**](Nodes/FractalNoise/README.md) | After Effects-like fractal noise: 17 fractal types | 16.0+ | 1.1.0 | [page](https://www.nukepedia.com/tools/gizmos/draw/fractalnoise/) |
+| [**FractalNoise**](Nodes/FractalNoise/README.md) | Animated fractal noise: 17 fractal types, looping evolution | 16.0+ | 1.0.0 | [page](https://www.nukepedia.com/tools/gizmos/draw/fractalnoise/) |
 | [**P_FractalNoise**](Nodes/P_FractalNoise/README.md) | Fractal noise read at a position pass: it sticks to 3D renders | 16.0+ | 1.0.0 | [page](https://www.nukepedia.com/tools/gizmos/draw/p_fractalnoise/) |
 | [**SmartGrade**](Nodes/SmartGrade/README.md) | Matches the colours of a shot to a reference, nine modes, bakes to native nodes | 16.0+ | 1.2.0 | [page](https://www.nukepedia.com/tools/gizmos/colour/smartgrade/) |
-| [**TurbulentDisplace**](Nodes/TurbulentDisplace/README.md) | After Effects-like fractal distortion: turbulence, bulges, twists | 16.0+ | 1.0.0 | [page](https://www.nukepedia.com/tools/gizmos/transform/turbulentdisplace/) |
-| [**Volumetrics**](Nodes/Volumetrics/README.md) | After Effects-like volumetric light rays from a point, with colour selection | 16.0+ | 1.0.0 | [page](https://www.nukepedia.com/tools/gizmos/filter/volumetrics/) |
+| [**TurbulentDisplace**](Nodes/TurbulentDisplace/README.md) | Fractal distortion: turbulence, bulges, twists, waves | 16.0+ | 1.0.0 | [page](https://www.nukepedia.com/tools/gizmos/transform/turbulentdisplace/) |
+| [**Volumetrics**](Nodes/Volumetrics/README.md) | Volumetric light rays from a point, with colour selection | 16.0+ | 1.0.0 | [page](https://www.nukepedia.com/tools/gizmos/filter/volumetrics/) |
 
 Each node is installed on its own: see its page.
 

@@ -1,12 +1,14 @@
 # FractalNoise
 
-**After Effects-like fractal noise for Nuke.** A node modelled on the Fractal Noise effect of After Effects: its 17 fractal types and 4 noise types, with its transform, sub settings, evolution and blending modes, in the same units, with the same defaults.
+**Animated fractal noise for Nuke.** 17 fractal types and 4 noise types, from soft clouds to cracked rock, strings and swirls, with transform, sub settings, a looping evolution and blending modes.
 
 ![Four of the 17 fractal types: Basic, Swirly, Rocky, Strings](images/hero.png)
 
-`v1.1.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · GPU (BlinkScript) or CPU · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
+`v1.0.0` · Nuke 16.0 and later · tested on Nuke 16.0 and 17.1, Windows · GPU (BlinkScript) or CPU · free · by **Ilhan Turan** ([ilhanturan.fr](https://ilhanturan.fr))
 
-**[Download FractalNoise v1.1.0](../../../../releases/tag/FractalNoise-v1.1.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/draw/fractalnoise/)
+**[Download FractalNoise v1.0.0](../../../../releases/tag/FractalNoise-v1.0.0)** · [also on Nukepedia](https://www.nukepedia.com/tools/gizmos/draw/fractalnoise/)
+
+**This is the rewritten 1.0.0** (30 December 2026): a new engine with its own look. A script made with an earlier download opens with the same settings and renders a different picture: keep the old file for shots in progress.
 
 ---
 
@@ -19,7 +21,8 @@
 - **Sub Settings:** Sub Influence, Sub Scaling, Sub Rotation, Sub Offset, Center Subscale.
 - **Evolution:** animate the noise with **Evolution**, loop it with **Cycle Evolution**, change it with
   **Random Seed**.
-- **Opacity / Blending:** the noise blends over the input with the blending modes of the effect.
+- **Opacity / Blending:** the noise blends over the input with 16 blending modes.
+- **Clean at any size:** detail finer than a pixel fades out, so the noise does not flicker when it moves.
 - **Mask:** plug a matte in the **mask** input to apply it only there.
 
 ![The 17 fractal types, default settings](images/types.png)
@@ -42,7 +45,7 @@ For a noise that sticks to 3D geometry, see [P_FractalNoise](../P_FractalNoise/R
 
 ## Install
 
-1. Download `FractalNoise-v1.1.0.zip` from the [release](../../../../releases/tag/FractalNoise-v1.1.0) and unzip it. It holds
+1. Download `FractalNoise-v1.0.0.zip` from the [release](../../../../releases/tag/FractalNoise-v1.0.0) and unzip it. It holds
    `README.txt` and a `.nuke` folder.
 2. Copy the `gizmos` folder inside it into your own `.nuke` folder (Windows: `C:\Users\<you>\.nuke`). Say yes
    if Windows asks to merge the folders.
