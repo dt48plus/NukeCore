@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <b><a href="../../../../releases/tag/Cleanly-v1.0.1">Download v1.0.1</a></b> ·
+  <b><a href="../../../../releases/tag/Cleanly-v1.0.2">Download v1.0.2</a></b> ·
   <a href="https://www.ilhanturan.fr/nuke/cleanly">Website</a> ·
   <a href="https://www.nukepedia.com/tools/plugins/filter/cleanly/">Nukepedia</a> ·
   <a href="wiki/README.md">Wiki</a> ·
@@ -77,7 +77,7 @@ The result is not right? See [what to change](wiki/Quick-start.md).
 
 ## Install
 
-1. Download `Cleanly-v1.0.1.zip` from the [release](../../../../releases/tag/Cleanly-v1.0.1) and unzip it. It holds
+1. Download `Cleanly-v1.0.2.zip` from the [release](../../../../releases/tag/Cleanly-v1.0.2) and unzip it. It holds
    `README.txt` and a `.nuke` folder.
 2. Copy the `gizmos` folder inside it into your own `.nuke` folder (Windows: `C:\Users\<you>\.nuke`). Say yes if
    Windows asks to merge the folders.

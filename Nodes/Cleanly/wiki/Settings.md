@@ -49,7 +49,7 @@ Output: both engines.
 | **frames** | all | The frames that are cleaned. The others pass through untouched and cost nothing. The frames around a cleaned one are still read. |
 | **first**, **last** | from the script | The first and the last frame cleaned, with **frames** on *range*. They take the range of the script when you pick *range*. |
 | **frame**, **current frame** | from the script | The frame cleaned, with **frames** on *single frame*. The button takes the frame you are looking at. |
-| **Cleanly v1.0.1 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
+| **Cleanly v1.0.2 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
 
 ## Temporal tab
 
