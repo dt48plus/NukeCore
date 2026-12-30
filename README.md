@@ -25,6 +25,7 @@ Each node is installed on its own: see its page.
 
 | Tool | What it does | Nuke | Version |
 |---|---|---|---|
+| [**AutoTree**](Shelf/AutoTree/README.md) | Builds the comp tree of a CG render: light groups, materials or both, equal to the beauty | 16.0+ | 1.1.0 |
 | [**Sort!**](Shelf/Sort/README.md) | Tidies the selected nodes: straight wires, even spacing, no wire going up | 16.0+ | 1.0.0 |
 | [**ScaleTree**](Shelf/ScaleTree/README.md) | Spreads, tightens, flips, aligns and spaces the selected nodes around a pivot | 16.0+ | 1.0.0 |
 
