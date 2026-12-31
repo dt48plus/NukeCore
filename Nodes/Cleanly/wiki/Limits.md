@@ -9,7 +9,7 @@
 - Footage that is almost clean already can lose a little of its finest texture. Lower **denoise strength** there.
 - One frame alone, with no frames around it, gives a softer result than a sequence.
 - The first frame you look at takes longest: Nuke has to make the frames around it too, about 20 in all with Spectral and
-  11 with Core, or 9 with **unflicker** at 0. After that, each step needs one new frame. After a
+  9 with Core, 11 at *8 frames*, or 2 fewer with **unflicker** at 0. After that, each step needs one new frame. After a
   setting has changed, Core takes the frames it has read out of its memory and asks Nuke for nothing again.
 - With Core, two things in a render can still shimmer: bright edges thinner than a pixel, and the reflection of something
   that moves while the camera stands still.

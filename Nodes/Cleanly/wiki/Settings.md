@@ -48,8 +48,8 @@ Output: both engines.
 | **view** | result | *result*: the cleaned picture. *before / after*: the input on the left half, the result on the right half. *removed noise*: the input minus the result, four times stronger, around grey. Put it back on *result* before you render. |
 | **frames** | all | The frames that are cleaned. The others pass through untouched and cost nothing. The frames around a cleaned one are still read. |
 | **first**, **last** | from the script | The first and the last frame cleaned, with **frames** on *range*. They take the range of the script when you pick *range*. |
-| **frame**, **current frame** | from the script | The frame cleaned, with **frames** on *single frame*. The button takes the frame you are looking at. |
-| **Cleanly v1.0.2 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
+| **frame**, **current frame** | the frame shown | The frame cleaned, with **frames** on *single frame*. The button takes the frame you are looking at. |
+| **Cleanly v1.1.0 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
 
 ## Temporal tab
 
@@ -106,5 +106,5 @@ Output: both engines.
 | **layers**, **choose...** | empty | The layers of src to clean, with spaces between them: light groups, diffuse, specular. Not for data such as position or depth. 10 at most. The button opens a list where you tick them. |
 | **device** | auto (GPU, else CPU) | *auto*: the NVIDIA card (GTX 16, RTX 20 or newer). The CPU makes the frames that the card cannot, and the node says so. *CPU*: the processor only. *CUDA*: the card only, and an error instead of the CPU. |
 | **GPU budget (MiB, 0 = auto)** | 0 | Most video memory the engine works in. The graphics driver, the repairs and the sharpening take some more beside it. 0: chosen for you. |
-| **frame cache (MiB, 0 = auto)** | 0 | Most memory for the frames kept between two renders. 0: chosen for you. |
+| **frame cache (MiB, 0 = auto)** | 0 | Most memory for the frames that the engine keeps between two renders. 0: chosen for you. The pictures read from Nuke are kept beside it: an eighth of the memory of the machine at most, given back two minutes after the last render. |
 | **refresh report** | a button | Shows the memory used by the last frame. It renders nothing. |
