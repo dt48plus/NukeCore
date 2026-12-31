@@ -63,6 +63,13 @@ open (shown 1 stop brighter).
    plate when it read it, which is the usual case.
 3. Judge it in motion, not on one frame.
 
+**A large comp**
+
+Do not put Cleanly at the end of one. It reads several frames to clean one, and Nuke has to work them all out.
+
+1. Render what is above to EXR first, and put Cleanly on the Read of that render.
+2. Render after Cleanly too, and go on from that second render: the rest of the comp then no longer waits for it.
+
 The result is not right? See [what to change](wiki/Quick-start.md).
 
 ## Wiki
