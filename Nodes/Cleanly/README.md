@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <b><a href="../../../../releases/tag/Cleanly-v1.1.0">Download v1.1.0</a></b> ·
+  <b><a href="../../../../releases/tag/Cleanly-v1.1.2">Download v1.1.2</a></b> ·
   <a href="https://www.ilhanturan.fr/nuke/cleanly">Website</a> ·
   <a href="https://www.nukepedia.com/tools/plugins/filter/cleanly/">Nukepedia</a> ·
   <a href="wiki/README.md">Wiki</a> ·
@@ -70,6 +70,11 @@ Do not put Cleanly at the end of one. It reads several frames to clean one, and 
 1. Render what is above to EXR first, and put Cleanly on the Read of that render.
 2. Render after Cleanly too, and go on from that second render: the rest of the comp then no longer waits for it.
 
+If Cleanly has to stay inside the comp and a frame takes very long, Nuke may lack room for its cache. By default the
+cache takes 50 % of the memory of the computer. Nuke empties it by itself, the oldest pictures first, so a comp that needs
+more has the same nodes worked out again and again. If the computer has memory to spare, raise it in the preferences of Nuke:
+`Preferences > Performance > Caching > comp cache size (%)`. Leave some memory for the other programs.
+
 The result is not right? See [what to change](wiki/Quick-start.md).
 
 ## Wiki
@@ -84,7 +89,7 @@ The result is not right? See [what to change](wiki/Quick-start.md).
 
 ## Install
 
-1. Download `Cleanly-v1.1.0.zip` from the [release](../../../../releases/tag/Cleanly-v1.1.0) and unzip it. It holds
+1. Download `Cleanly-v1.1.2.zip` from the [release](../../../../releases/tag/Cleanly-v1.1.2) and unzip it. It holds
    `README.txt` and a `.nuke` folder.
 2. Copy the `gizmos` folder inside it into your own `.nuke` folder (Windows: `C:\Users\<you>\.nuke`). Say yes if
    Windows asks to merge the folders.

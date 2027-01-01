@@ -54,6 +54,8 @@ With both engines you can also show where the noise is: set **noise** to *Region
   the whole shot.
 - **Unflicker:** what still shimmers from one frame to the next is calmed with the help of the frames around. It is on by
   default, with both engines, and needs no motion vectors.
+- **Frame flicker:** with Spectral, light that jumps, pulses or rolls through the picture in bands is evened out, in colour
+  too and place by place. Frames are not blended for it, and there is no first pass to wait for. It is off until you ask for it.
 - **Light layers:** up to 10 light layers of the EXR are cleaned with the beauty. When they add up to the beauty, Core
   makes their sum follow the cleaned beauty.
 - **Repairs:** with Spectral, marks that are on one frame only, such as dust, are filled from the frames before and after.

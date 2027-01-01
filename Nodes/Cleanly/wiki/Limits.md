@@ -15,6 +15,11 @@
   that moves while the camera stands still.
 - With Core, a render of very few samples, about 4 a pixel, comes out 1 to 3 % darker than the finished render would be.
 - Core leaves flicker on camera footage. Use Spectral there.
+- In Nuke 16, an Expression above Cleanly that has `frame` in its formula stays on the first frame of a render. Put `frame`
+  in the expression of a knob instead, render that part to files first, or use Nuke 17.
+- What **frame flicker** takes out is most of a flicker, not always all of it. What is left shows most where two lamps beat on
+  their own. Rolling bands go when there are up to five or so in the height of the picture; thinner ones stay. A real change of the light that comes and goes within a second is taken for
+  flicker too.
 - With Core, a place where all the light is below 0 comes out at 0. Spectral keeps it.
 - Spectral can clean a render too, but it can take a full-frame render with a wide pixel filter for footage. Use Core
   for renders, and Spectral only where fine soft grain stays on fog or on a plain sky.

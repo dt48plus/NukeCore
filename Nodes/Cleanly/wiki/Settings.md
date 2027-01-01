@@ -49,7 +49,7 @@ Output: both engines.
 | **frames** | all | The frames that are cleaned. The others pass through untouched and cost nothing. The frames around a cleaned one are still read. |
 | **first**, **last** | from the script | The first and the last frame cleaned, with **frames** on *range*. They take the range of the script when you pick *range*. |
 | **frame**, **current frame** | the frame shown | The frame cleaned, with **frames** on *single frame*. The button takes the frame you are looking at. |
-| **Cleanly v1.1.0 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
+| **Cleanly v1.1.2 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
 
 ## Temporal tab
 
@@ -60,7 +60,7 @@ Output: both engines.
 | **radius** | 2 (1 to 5) | Spectral only. How far the cleaning looks: 2 uses the 4 frames before and the 4 after. More: cleaner still areas, and slower. It reads a few more, to steady the picture and to find the dust. |
 | **noise tolerance** | 0 (-0.5 to 1) | How different a nearby frame may be and still be used. Raise it if noise still boils. Lower it if moving detail smears. |
 | **tracking in use** | a readout | Shows how the nearby frames are moved onto this one: by your motion vectors, or by optical flow, which is a search of the motion in the picture. Core checks the vectors on each frame and searches the motion itself when they do not fit the picture. The readout does not change then. |
-| **skip near duplicates** | on | Spectral only. Leaves out nearby frames that are almost copies of this one: they bring the same noise again. |
+| **skip near duplicates** | on | Spectral only. Leaves out nearby frames that are almost copies of this one: they bring the same noise again. Off, Nuke prepares fewer frames around each one (22, not 34), which saves time below a very heavy script. Turn it off only if no frame of the clip is there twice. |
 
 ## Detail tab
 
@@ -77,7 +77,7 @@ Output: both engines.
 | Setting | Default | What it does |
 |---|---|---|
 | **unflicker** | 1 (0 to 2) | Calms what still shimmers from one frame to the next, with the help of the frames around. 0 turns it off. 1: the usual choice. The finest detail stays as sharp as it is. 2: the strongest, with Core: for needles, leaves and thin edges that still shimmer at 1. It takes about a fifth more of the shimmer away there, not all of it. While the camera moves they come out a hair softer. With Spectral little changes over 1. It needs nearby frames, and with Core a keep detail over 0, but no motion vectors. It works under a locked camera too. With Core it also steadies reflections, which do not move with the surface they lie on. |
-| **frame flicker** | 0 (0 to 1) | Spectral only. Evens out brightness jumps of the whole frame. A slow fade stays. Check the flashes that are meant to be there: a weak one is evened out too. At 0, a jump of a few percent on one frame alone still goes, as on old film, unless **unflicker** is at 0 too. It does nothing when **use nearby frames** is off. |
+| **frame flicker** | 0 (0 to 2) | Spectral only. Evens out the light of unstable footage, in brightness and in colour: jumps of the exposure, the beat of lamps, bands that roll, a flicker in one place or in the shadows alone. A slow fade, a lamp that is switched on and what moves stay. 1 takes it out. Above 1, a jump of the exposure that stays is smoothed too, for a time-lapse. Check the flashes that are meant to be there: a weak one is evened out too. It looks 12 frames further on each side, so the first frame takes longer. At 0, a jump of a few percent on one frame alone still goes, as on old film, unless **unflicker** is at 0 too. It does nothing when **use nearby frames** is off. |
 | **remove fireflies** | off | Repairs bright spots of 1 to some 5 pixels before the cleaning, in any colour, with the soft rim that the pixel filter of the renderer gives them. Lines, dashes, edges, and lights 3 pixels wide or more stay. One frame alone cannot tell a firefly from a real glint, a lamp or a dot of 1 or 2 pixels, and one that moves can blink: check with show repairs in the Viewer, and raise the threshold. |
 | **repair dark pixels** | off | Repairs dark spots of 1 to some 3 pixels inside an even area. Lines and letters stay. With denoise alpha on, such holes in the alpha too. |
 | **threshold (stops)** | 1.5 (1 to 8) | How far a lone pixel must be from what is around it, in stops: at 1.5, some three times as bright. A wider spot must stand out more, by up to 2 stops. Lower repairs more. 2 or 3 keeps more of the glints and the fine texture, but not a bright dot alone on a dark ground: that goes at any of them. |
@@ -101,7 +101,7 @@ Output: both engines.
 | **tracking** | Auto | Core only. *Auto*: motion vectors if utility or src has some, else optical flow. *utility RGBA*: the picture on utility is the vectors. *Optical flow*: vectors are ignored. Vectors are best when the camera or the scene moves. A locked camera is recognised without them. |
 | **motion vectors** | none | Core only. XY points to the previous frame, ZW to the next. A single pair serves both ways. *none*: found by its name, in utility first, then in src. |
 | **use albedo and normals** | on | Core only. They tell detail from noise. Best as clean as they can be, and rendered with the same pixel filter as the picture. Off: as if they were not there, for guides that do not belong to the picture. |
-| **denoise alpha** | off | Core only. Cleans the alpha too, for hair, fog and motion blur. It adds to the render time. |
+| **denoise alpha** | off | Cleans the alpha too, with both engines: hair, fog, motion blur. What is empty stays empty and what is full stays full. It adds to the render time. Leave it off when the alpha has no noise. For very thin leaves, Core keeps more of the alpha than Spectral. |
 | **clean light layers (max 10)** | off | Off: only the beauty is cleaned, the other layers pass through. On: the layers listed below it are cleaned too. |
 | **layers**, **choose...** | empty | The layers of src to clean, with spaces between them: light groups, diffuse, specular. Not for data such as position or depth. 10 at most. The button opens a list where you tick them. |
 | **device** | auto (GPU, else CPU) | *auto*: the NVIDIA card (GTX 16, RTX 20 or newer). The CPU makes the frames that the card cannot, and the node says so. *CPU*: the processor only. *CUDA*: the card only, and an error instead of the CPU. |
