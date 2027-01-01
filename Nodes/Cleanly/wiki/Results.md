@@ -9,7 +9,7 @@
 Four CG scenes, 1920×1080, 8 frames each, rendered at 32 samples and compared with the same frames at 4096 samples.
 PSNR in dB on the tonemapped image, average of the 8 frames. It says how close a picture is to the reference: higher
 is better. **nearby frames** is on *8 frames*, for the best picture, and so are all the pictures of Core on this page.
-The other settings are at their defaults: **refine** is on *2x*. A new node starts at *6 frames*, which is faster.
+The other settings are at their defaults: **refine** is on *2x*. A new node starts at *4 frames*, which is faster.
 
 | What is plugged in | Detail | Depth of field | Fog | Interior | **Average** |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ The other settings are at their defaults: **refine** is on *2x*. A new node star
 - Albedo and normals add 0.9 dB on average. Render them if you can.
 - Motion vectors add 0.3 dB on average: +0.9 on Detail, +0.3 on Depth of field,
   0 on Fog and 0 on Interior.
-- At *6 frames*, where a new node starts, the averages are the same to 0.02 dB. *8 frames* mostly calms what shimmers on a
+- At *4 frames*, where a new node starts, the averages are the same to 0.05 dB. *8 frames* mostly calms what shimmers on a
   very noisy render. *2 frames* gives 54.39 dB with everything plugged in.
 - On a render, use Core even when the beauty is all you have. Spectral is there for footage.
 

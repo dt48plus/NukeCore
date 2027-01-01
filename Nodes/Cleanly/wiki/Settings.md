@@ -49,14 +49,14 @@ Output: both engines.
 | **frames** | all | The frames that are cleaned. The others pass through untouched and cost nothing. The frames around a cleaned one are still read. |
 | **first**, **last** | from the script | The first and the last frame cleaned, with **frames** on *range*. They take the range of the script when you pick *range*. |
 | **frame**, **current frame** | the frame shown | The frame cleaned, with **frames** on *single frame*. The button takes the frame you are looking at. |
-| **Cleanly v1.1.2 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
+| **Cleanly v1.2.0 - by Ilhan Turan** | a button | Opens ilhanturan.fr. |
 
 ## Temporal tab
 
 | Setting | Default | What it does |
 |---|---|---|
 | **use nearby frames** | on | Reads the frames before and after, moves them onto this one and cleans with all of them. Off: each frame is cleaned alone. |
-| **nearby frames** | 6 frames | Core only. How many frames around this one help to clean it, half before and half after. They bring back detail and calm flicker. *2 frames* is the quickest. *8 frames* is the cleanest and the steadiest, for a last render. |
+| **nearby frames** | 4 frames | Core only. How many frames around this one help to clean it, half before and half after. They bring back detail and calm flicker. *2 frames* is the quickest. *8 frames* is the cleanest and the steadiest, for a last render. |
 | **radius** | 2 (1 to 5) | Spectral only. How far the cleaning looks: 2 uses the 4 frames before and the 4 after. More: cleaner still areas, and slower. It reads a few more, to steady the picture and to find the dust. |
 | **noise tolerance** | 0 (-0.5 to 1) | How different a nearby frame may be and still be used. Raise it if noise still boils. Lower it if moving detail smears. |
 | **tracking in use** | a readout | Shows how the nearby frames are moved onto this one: by your motion vectors, or by optical flow, which is a search of the motion in the picture. Core checks the vectors on each frame and searches the motion itself when they do not fit the picture. The readout does not change then. |

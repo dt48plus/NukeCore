@@ -32,6 +32,6 @@ beside each one, and lets you pick another.
   vectors of the beauty. With Spectral each layer is cleaned like a picture of its own.
 - **Alpha:** it passes through untouched, unless you tick **denoise alpha**. Both engines clean it, along the edges of the beauty.
 - **Handles:** the first and last frames of a clip have fewer frames around them. Keep handles if you can. Core
-  needs half of **nearby frames** on each side, and one more for **unflicker**: 4 on a new node, 5 at *8 frames*.
+  needs half of **nearby frames** on each side, and one more for **unflicker**: 3 on a new node, 5 at *8 frames*.
   Spectral reads 10 frames before and 7 after at the default **radius**,
   12 and 9 on a tape, and more when frames are repeated. With **frame flicker** it is 12 more on each side.
